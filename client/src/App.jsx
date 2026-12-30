@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { useCart } from './cart/CartContext.jsx'
 import CartDrawer from './components/CartDrawer.jsx'
+import Checkout from './components/Checkout.jsx'
 import DishDetails from './components/DishDetails.jsx'
 import Footer from './components/Footer.jsx'
 import Header from './components/Header.jsx'
@@ -16,6 +17,7 @@ export default function App() {
   const [city, setCity] = useState(cities[0])
   const [filters, setFilters] = useState(noFilters)
   const [cartOpen, setCartOpen] = useState(false)
+  const [checkoutOpen, setCheckoutOpen] = useState(false)
   const [openDish, setOpenDish] = useState(null)
   const cartRef = useRef(null)
   const reducedMotion = useReducedMotion()
@@ -39,7 +41,9 @@ export default function App() {
         <Menu filters={filters} onFilter={setFilters} onAdd={addToCart} onOpenDish={setOpenDish} />
       </main>
       <Footer />
-      <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
+      <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)}
+        onCheckout={() => { setCartOpen(false); setCheckoutOpen(true) }} />
+      <Checkout open={checkoutOpen} onClose={() => setCheckoutOpen(false)} city={city} onCityChange={setCity} />
       <DishDetails dish={openDish} onClose={() => setOpenDish(null)} />
     </>
   )

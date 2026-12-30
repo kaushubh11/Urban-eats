@@ -19,11 +19,11 @@
 .coupon-applied { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; padding: 4px 4px 4px 16px; border-radius: 14px; background: #f7e3ec; color: var(--berry); animation: pop-in .4s var(--spring); }
 .coupon-applied button { min-height: 44px; padding: 0 12px; font-weight: 600; text-decoration: underline; }
 
-.cart-total { margin: 8px 0 18px; }
-.cart-total div { display: flex; justify-content: space-between; padding: 3px 0; }
-.cart-total dd { margin: 0; }
-.cart-total .saving { color: var(--berry); font-weight: 600; }
-.cart-total .to-pay { margin-top: 8px; padding-top: 10px; border-top: 2px solid var(--ink); font: 800 26px var(--display); }
+.price-summary { margin: 8px 0 18px; }
+.price-summary div { display: flex; justify-content: space-between; padding: 3px 0; }
+.price-summary dd { margin: 0; }
+.price-summary .saving { color: var(--berry); font-weight: 600; }
+.price-summary .to-pay { margin-top: 8px; padding-top: 10px; border-top: 2px solid var(--ink); font: 800 26px var(--display); }
 .to-pay dd { animation: pop-in .35s var(--spring); }
 .cart-checkout { width: 100%; min-height: 56px; }
 

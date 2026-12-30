@@ -27,6 +27,8 @@ function reducer(cart, action) {
     }
     case 'coupon':
       return { ...cart, coupon: action.code }
+    case 'clear':
+      return { items: {}, coupon: null }
     default:
       return cart
   }
@@ -48,6 +50,7 @@ export function CartProvider({ children }) {
     add: (id) => dispatch({ type: 'add', id }),
     remove: (id) => dispatch({ type: 'remove', id }),
     setCoupon: (code) => dispatch({ type: 'coupon', code }),
+    clear: () => dispatch({ type: 'clear' }),
   }), [cart])
 
   return <CartContext value={value}>{children}</CartContext>
