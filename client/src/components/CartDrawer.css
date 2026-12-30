@@ -1,0 +1,31 @@
+.cart-panel { padding: 22px; }
+.cart-panel h2 { font-size: 34px; }
+.cart-empty { display: grid; justify-items: center; gap: 8px; padding-top: 48px; text-align: center; }
+.cart-empty .button { margin-top: 12px; }
+.empty-plate { width: 190px; aspect-ratio: 1; margin-bottom: 16px; border: 24px solid #fff; border-radius: 50%; background: var(--blush); box-shadow: 0 0 0 2px var(--line), 0 18px 34px #2b0f1224; }
+
+.delivery-note { margin-top: 18px; font-weight: 600; }
+.delivery-bar { height: 10px; margin: 8px 0 6px; overflow: hidden; border-radius: 9px; background: var(--blush); }
+.delivery-bar i { display: block; height: 100%; border-radius: 9px; background: var(--berry); transition: width .7s var(--ease-out); }
+
+.cart-lines { margin: 0; padding: 0; list-style: none; }
+.cart-lines li { display: grid; grid-template-columns: 60px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); animation: line-in .4s var(--ease-out); }
+.cart-lines strong { display: block; line-height: 1.25; }
+
+.coupon label { display: block; margin: 18px 0 6px; font-weight: 600; }
+.coupon div { display: flex; gap: 8px; }
+.coupon input { flex: 1; height: 48px; padding: 0 14px; border: 2px solid var(--line); border-radius: 12px; text-transform: uppercase; }
+.coupon-error { min-height: 24px; margin-top: 4px; color: var(--red); font-weight: 600; }
+.coupon-applied { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; padding: 4px 4px 4px 16px; border-radius: 14px; background: #f7e3ec; color: var(--berry); animation: pop-in .4s var(--spring); }
+.coupon-applied button { min-height: 44px; padding: 0 12px; font-weight: 600; text-decoration: underline; }
+
+.cart-total { margin: 8px 0 18px; }
+.cart-total div { display: flex; justify-content: space-between; padding: 3px 0; }
+.cart-total dd { margin: 0; }
+.cart-total .saving { color: var(--berry); font-weight: 600; }
+.cart-total .to-pay { margin-top: 8px; padding-top: 10px; border-top: 2px solid var(--ink); font: 800 26px var(--display); }
+.to-pay dd { animation: pop-in .35s var(--spring); }
+.cart-checkout { width: 100%; min-height: 56px; }
+
+@keyframes line-in { from { opacity: 0; transform: translateX(40px); } }
+@keyframes pop-in { from { transform: scale(.85); } }

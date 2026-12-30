@@ -1,0 +1,15 @@
+.details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.details-photo { display: grid; place-items: center; padding: 32px; background: var(--tint); }
+.details-photo img { width: 100%; border-radius: 50%; box-shadow: 0 20px 36px #2b0f1240; animation: roll 1.1s var(--ease-out); }
+.details-copy { display: grid; align-content: center; justify-items: start; gap: 14px; padding: 48px 32px 32px; }
+.details-copy h2 { font-size: 36px; }
+.details-copy .dish-price { font-size: 36px; }
+
+@keyframes roll { from { transform: rotate(-200deg) scale(.3); } }
+
+@media (max-width: 640px) {
+  .details { grid-template-columns: minmax(0, 1fr); }
+  .details-photo { padding: 24px; }
+  .details-photo img { width: 220px; }
+  .details-copy { padding: 24px; }
+}

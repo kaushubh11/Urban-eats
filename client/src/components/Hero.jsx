@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { heroDishes } from '../data/heroDishes.js'
+import { heroDishes } from '../data/dishes.js'
 import { useReducedMotion } from '../hooks/useReducedMotion.js'
 import Plate from './Plate.jsx'
 import './Hero.css'
@@ -14,12 +14,11 @@ const garnishes = [
   { image: 'tomato', left: '-4%', top: '80%', width: 48, depth: -44 },
 ]
 
-export default function Hero({ city, onAdd }) {
+export default function Hero({ city, onAdd, onSearch }) {
   const reducedMotion = useReducedMotion()
   const [slide, setSlide] = useState({ index: 0, previous: null, direction: 1, turn: 0 })
   const [paused, setPaused] = useState(false)
   const [search, setSearch] = useState('')
-  const [message, setMessage] = useState('')
   const hero = useRef(null)
   const plate = useRef(null)
   const swipeStart = useRef(null)
@@ -74,11 +73,7 @@ export default function Hero({ city, onAdd }) {
 
   const submitSearch = (event) => {
     event.preventDefault()
-    const text = search.trim().toLowerCase()
-    if (!text) return
-    const found = heroDishes.findIndex(({ name }) => name.toLowerCase().includes(text))
-    setMessage(found < 0 ? `No match for “${search.trim()}” yet.` : '')
-    if (found >= 0) goTo(() => found)
+    onSearch(search)
   }
 
   return (
@@ -96,10 +91,9 @@ export default function Hero({ city, onAdd }) {
         <form className="hero-search" onSubmit={submitSearch} role="search">
           <label className="sr-only" htmlFor="search">Search dishes</label>
           <input id="search" type="search" placeholder="Search for a dish" autoComplete="off"
-            value={search} onChange={(event) => { setSearch(event.target.value); setMessage('') }} />
+            value={search} onChange={(event) => setSearch(event.target.value)} />
           <button className="button">Search</button>
         </form>
-        <p className="hero-message" aria-live="polite">{message}</p>
 
         <div className="hero-dish">
           <div className="hero-dish-text" key={dish.id}>

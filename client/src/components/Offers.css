@@ -1,0 +1,7 @@
+.offers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 12px 24px; padding-block: 24px; background: var(--berry); color: #fff; }
+.offers strong { display: block; font: 600 22px/1.25 var(--display); }
+.offers button { min-height: 28px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 760px) {
+  .offers { grid-template-columns: minmax(0, 1fr); }
+}
